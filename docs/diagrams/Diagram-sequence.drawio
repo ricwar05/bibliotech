@@ -1,0 +1,470 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Sequence" id="dQDzXdin-aMp8CVHCsJ4">
+    <mxGraphModel dx="2571" dy="1413" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-1" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="Sequence Diagram · Log in and register a loan · BiblioTech Panamá" vertex="1">
+          <mxGeometry height="36" width="900" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-2" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=44;height=20;fillColor=none;strokeColor=#6c8ebf;" value="alt" vertex="1">
+          <mxGeometry height="298" width="1955" x="20" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-3" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[empty fields]" vertex="1">
+          <mxGeometry height="20" width="360" x="70" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-4" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="334" as="sourcePoint" />
+            <mxPoint x="1975" y="334" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-5" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[fields filled]" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-6" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=44;height=20;fillColor=none;strokeColor=#6c8ebf;" value="alt" vertex="1">
+          <mxGeometry height="266" width="470" x="20" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-7" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[connection lost]" vertex="1">
+          <mxGeometry height="20" width="360" x="70" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-8" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="684" as="sourcePoint" />
+            <mxPoint x="490" y="684" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-9" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[user not found, inactive or wrong password]" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-10" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="784" as="sourcePoint" />
+            <mxPoint x="490" y="784" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-11" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[valid credentials]" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-12" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=44;height=20;fillColor=none;strokeColor=#6c8ebf;" value="alt" vertex="1">
+          <mxGeometry height="684" width="1955" x="15" y="1670" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-13" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[member has an overdue loan]" vertex="1">
+          <mxGeometry height="20" width="360" x="70" y="1617" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-14" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1716" as="sourcePoint" />
+            <mxPoint x="1975" y="1716" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-15" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[no copies available]" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="1717" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-16" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="1816" as="sourcePoint" />
+            <mxPoint x="1975" y="1816" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-17" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[valid] inTransaction" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="1817" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-18" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;strokeColor=#6c8ebf;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="2162" as="sourcePoint" />
+            <mxPoint x="1975" y="2162" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-19" parent="1" style="text;html=1;fontSize=11;fontStyle=2;align=left;verticalAlign=middle;fontColor=#1f4e8c;" value="[database error during the transaction]" vertex="1">
+          <mxGeometry height="20" width="360" x="26" y="2163" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-20" parent="1" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;size=44;" value="Librarian" vertex="1">
+          <mxGeometry height="2272" width="130" x="25" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-21" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoginController" vertex="1">
+          <mxGeometry height="2272" width="130" x="190" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-22" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="AuthService" vertex="1">
+          <mxGeometry height="2272" width="130" x="355" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-23" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="UserRepository" vertex="1">
+          <mxGeometry height="2272" width="130" x="520" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-24" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="App" vertex="1">
+          <mxGeometry height="2272" width="130" x="685" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-25" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MainMenuController" vertex="1">
+          <mxGeometry height="2272" width="130" x="850" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-26" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoanController" vertex="1">
+          <mxGeometry height="2272" width="130" x="1015" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-27" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoanService" vertex="1">
+          <mxGeometry height="2272" width="130" x="1180" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-28" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MemberRepository" vertex="1">
+          <mxGeometry height="2272" width="130" x="1345" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-29" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LoanRepository" vertex="1">
+          <mxGeometry height="2272" width="130" x="1510" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-30" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="BookRepository" vertex="1">
+          <mxGeometry height="2272" width="130" x="1675" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-31" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=44;fillColor=#d5e8d4;strokeColor=#82b366;" value="«database»&lt;br&gt;Supabase" vertex="1">
+          <mxGeometry height="2272" width="130" x="1840" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-32" parent="1" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;" value="1 · Log in" vertex="1">
+          <mxGeometry height="24" width="260" x="20" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="enter username and password, click &quot;Ingresar&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="192" as="sourcePoint" />
+            <mxPoint x="255" y="192" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-34" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="handleLogin()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="222" />
+              <mxPoint x="285" y="238" />
+            </Array>
+            <mxPoint x="255" y="222" as="sourcePoint" />
+            <mxPoint x="259" y="238" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;Por favor ingrese usuario y contraseña.&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="300" as="sourcePoint" />
+            <mxPoint x="90" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-36" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="authenticate(username, password)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="370" as="sourcePoint" />
+            <mxPoint x="420" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="findByUsername(username)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="400" as="sourcePoint" />
+            <mxPoint x="585" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="SELECT app_users WHERE username = ?">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="585" y="430" as="sourcePoint" />
+            <mxPoint x="1905" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-39" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="row / no row">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1905" y="460" as="sourcePoint" />
+            <mxPoint x="585" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-40" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Optional&lt;User&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="585" y="490" as="sourcePoint" />
+            <mxPoint x="420" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-41" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="isActive() &amp;&amp; BCrypt.checkpw(password, passwordHash)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="520" />
+              <mxPoint x="450" y="536" />
+            </Array>
+            <mxPoint x="420" y="520" as="sourcePoint" />
+            <mxPoint x="424" y="536" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-42" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="DataAccessException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="620" as="sourcePoint" />
+            <mxPoint x="255" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-43" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;No se pudo conectar con el servidor…&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="650" as="sourcePoint" />
+            <mxPoint x="90" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-44" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Optional.empty()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="720" as="sourcePoint" />
+            <mxPoint x="255" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-45" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;Usuario o contraseña incorrectos.&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="750" as="sourcePoint" />
+            <mxPoint x="90" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-46" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Optional&lt;User&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="820" as="sourcePoint" />
+            <mxPoint x="255" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-47" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="onLoginSuccess.accept(user)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="872" as="sourcePoint" />
+            <mxPoint x="750" y="872" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-48" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="showMainMenuView(user)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="902" />
+              <mxPoint x="780" y="918" />
+            </Array>
+            <mxPoint x="750" y="902" as="sourcePoint" />
+            <mxPoint x="754" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-49" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="create MainMenuController(user, …)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="944" as="sourcePoint" />
+            <mxPoint x="915" y="944" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-50" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="initialize(): reportsButton visible only if role = ADMIN">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="974" />
+              <mxPoint x="945" y="990" />
+            </Array>
+            <mxPoint x="915" y="974" as="sourcePoint" />
+            <mxPoint x="919" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-51" parent="1" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;" value="2 · Open the loan screen" vertex="1">
+          <mxGeometry height="24" width="260" x="20" y="1016" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-52" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="click &quot;Gestión de Préstamos&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="1064" as="sourcePoint" />
+            <mxPoint x="915" y="1064" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-53" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="openLoansAction.run()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="915" y="1094" as="sourcePoint" />
+            <mxPoint x="750" y="1094" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-54" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="showLoansView()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="1124" />
+              <mxPoint x="780" y="1140" />
+            </Array>
+            <mxPoint x="750" y="1124" as="sourcePoint" />
+            <mxPoint x="754" y="1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-55" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="create LoanController(loanService, …)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="750" y="1166" as="sourcePoint" />
+            <mxPoint x="1080" y="1166" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-56" parent="1" style="text;html=1;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;fillColor=#fff2cc;strokeColor=#d6b656;spacingLeft=6;" value="3 · Register a loan" vertex="1">
+          <mxGeometry height="24" width="260" x="20" y="1196" as="geometry" />
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-57" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="select book and member, click &quot;Prestar&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="1244" as="sourcePoint" />
+            <mxPoint x="1080" y="1244" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-58" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="onLend()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="1274" />
+              <mxPoint x="1110" y="1290" />
+            </Array>
+            <mxPoint x="1080" y="1274" as="sourcePoint" />
+            <mxPoint x="1084" y="1290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-59" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="registerLoan(bookId, memberId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="1316" as="sourcePoint" />
+            <mxPoint x="1245" y="1316" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-60" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="findById(memberId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1346" as="sourcePoint" />
+            <mxPoint x="1410" y="1346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-61" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="SELECT members">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1410" y="1376" as="sourcePoint" />
+            <mxPoint x="1905" y="1376" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-62" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Optional&lt;Member&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1410" y="1406" as="sourcePoint" />
+            <mxPoint x="1245" y="1406" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-63" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="findOverdueByMember(memberId, today)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1436" as="sourcePoint" />
+            <mxPoint x="1575" y="1436" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-64" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="SELECT overdue loans">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1575" y="1466" as="sourcePoint" />
+            <mxPoint x="1905" y="1466" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-65" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="List&lt;Loan&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1575" y="1496" as="sourcePoint" />
+            <mxPoint x="1245" y="1496" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-66" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="findById(bookId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1526" as="sourcePoint" />
+            <mxPoint x="1740" y="1526" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-67" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="SELECT books">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1740" y="1556" as="sourcePoint" />
+            <mxPoint x="1905" y="1556" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-68" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Optional&lt;Book&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1740" y="1586" as="sourcePoint" />
+            <mxPoint x="1245" y="1586" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-69" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="BusinessRuleException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1652" as="sourcePoint" />
+            <mxPoint x="1080" y="1652" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-70" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;El socio tiene un préstamo vencido sin devolver&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="1682" as="sourcePoint" />
+            <mxPoint x="90" y="1682" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-71" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="BusinessRuleException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1752" as="sourcePoint" />
+            <mxPoint x="1080" y="1752" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-72" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;No hay ejemplares disponibles de …&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="1782" as="sourcePoint" />
+            <mxPoint x="90" y="1782" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-73" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="connection.setAutoCommit(false)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="1852" />
+              <mxPoint x="1275" y="1868" />
+            </Array>
+            <mxPoint x="1245" y="1852" as="sourcePoint" />
+            <mxPoint x="1249" y="1868" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-74" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="save(loan)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1894" as="sourcePoint" />
+            <mxPoint x="1575" y="1894" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-75" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="INSERT loans">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1575" y="1924" as="sourcePoint" />
+            <mxPoint x="1905" y="1924" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-76" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="book.decreaseAvailableCopies()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="1954" />
+              <mxPoint x="1275" y="1970" />
+            </Array>
+            <mxPoint x="1245" y="1954" as="sourcePoint" />
+            <mxPoint x="1249" y="1970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-77" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="update(book)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="1996" as="sourcePoint" />
+            <mxPoint x="1740" y="1996" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-78" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;fontSize=11;" value="UPDATE books">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1740" y="2026" as="sourcePoint" />
+            <mxPoint x="1905" y="2026" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-79" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="connection.commit()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="2056" />
+              <mxPoint x="1275" y="2072" />
+            </Array>
+            <mxPoint x="1245" y="2056" as="sourcePoint" />
+            <mxPoint x="1249" y="2072" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-80" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="Loan">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="2098" as="sourcePoint" />
+            <mxPoint x="1080" y="2098" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-81" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;Préstamo registrado. Vence el …&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="2128" as="sourcePoint" />
+            <mxPoint x="90" y="2128" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-82" edge="1" parent="1" style="html=1;align=left;spacingLeft=2;endArrow=block;endFill=1;rounded=0;fontSize=11;" value="connection.rollback()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1275" y="2198" />
+              <mxPoint x="1275" y="2214" />
+            </Array>
+            <mxPoint x="1245" y="2198" as="sourcePoint" />
+            <mxPoint x="1249" y="2214" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-83" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;" value="DataAccessException">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1245" y="2240" as="sourcePoint" />
+            <mxPoint x="1080" y="2240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aGN9FvaLf7U5I6vEfva3-84" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;fontSize=11;fontColor=#a33a2b;" value="&quot;Error con la base de datos. Intente de nuevo.&quot;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="2270" as="sourcePoint" />
+            <mxPoint x="90" y="2270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
