@@ -18,7 +18,7 @@ class ReportServiceTest {
     private final ReportService service = new ReportService(new FakeReportRepository());
 
     @Test
-    void prestamosVencidosCalculaLosDiasDeAtraso() {
+    void overdueLoansCalculateDaysLate() {
         List<String[]> rows = service.buildRows(ReportType.OVERDUE_LOANS, LocalDate.of(2026, 11, 19));
         assertEquals(2, rows.size());
         assertEquals("Días de atraso", rows.get(0)[4]);
@@ -26,13 +26,13 @@ class ReportServiceTest {
     }
 
     @Test
-    void multasPorSocioMuestraElTotal() {
+    void memberFinesShowTotal() {
         List<String[]> rows = service.buildRows(ReportType.MEMBER_FINES, LocalDate.of(2026, 11, 19));
         assertEquals("1.50", rows.get(1)[3]);
     }
 
     @Test
-    void reporteSinDatosSoloTraeElEncabezado() {
+    void emptyReportReturnsOnlyHeader() {
         List<String[]> rows = service.buildRows(ReportType.TOP_BORROWED_BOOKS, LocalDate.of(2026, 11, 19));
         assertEquals(1, rows.size());
     }

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.io.TempDir;
 class ReportExporterFactoryTest {
 
         @Test
-        void creaElExportadorSegunElFormato() {
+        void createsExporterForEachFormat() {
                 assertInstanceOf(CsvReportExporter.class,
                                 ReportExporterFactory.create(ReportFormat.CSV));
                 assertInstanceOf(PdfReportExporter.class,
@@ -20,7 +20,7 @@ class ReportExporterFactoryTest {
         }
 
         @Test
-        void exportaCsvConPuntoYComa(@TempDir Path dir) throws Exception {
+        void exportsCsvWithSemicolons(@TempDir Path dir) throws Exception {
                 Path file = dir.resolve("libros.csv");
                 ReportExporterFactory.create(ReportFormat.CSV).export(
                                 List.of(new String[] { "isbn", "titulo" }, new String[] { "9789962000011",
