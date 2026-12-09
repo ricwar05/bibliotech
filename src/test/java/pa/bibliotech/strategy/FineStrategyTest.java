@@ -14,20 +14,20 @@ class FineStrategyTest {
             LocalDate.of(2026, 10, 15), null, BigDecimal.ZERO);
 
     @Test
-    void sinRetrasoNoHayMulta() {
+    void noDelayMeansNoFine() {
         FineStrategy strategy = new PerDayFineStrategy(new BigDecimal("0.50"));
         assertEquals(0, strategy.calculate(loan, LocalDate.of(2026, 10,
                 15)).compareTo(BigDecimal.ZERO));
     }
 
     @Test
-    void multaPorDiaDeRetraso() {
+    void finePerDayOfDelay() {
         FineStrategy strategy = new PerDayFineStrategy(new BigDecimal("0.50"));
         assertEquals(0, strategy.calculate(loan, LocalDate.of(2026, 10, 19)).compareTo(new BigDecimal("2.00")));
     }
 
     @Test
-    void multaConTopeNoPasaDelMaximo() {
+    void cappedFineNeverExceedsMaximum() {
         FineStrategy strategy = new CappedFineStrategy(new BigDecimal("0.50"), new BigDecimal("3.00"));
         assertEquals(0, strategy.calculate(loan, LocalDate.of(2026, 11, 4)).compareTo(new BigDecimal("3.00")));
     }

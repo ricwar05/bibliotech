@@ -16,7 +16,7 @@ class LoanTest {
     }
 
     @Test
-    void noSePuedeDevolverDosVeces() {
+    void cannotReturnTwice() {
         Loan loan = newLoan();
         loan.registerReturn(LocalDate.of(2026, 10, 10), BigDecimal.ZERO);
         assertThrows(BusinessRuleException.class,
@@ -24,14 +24,14 @@ class LoanTest {
     }
 
     @Test
-    void estaVencidoDespuesDeLaFechaLimite() {
+    void isOverdueAfterDueDate() {
         Loan loan = newLoan();
         assertFalse(loan.isOverdue(LocalDate.of(2026, 10, 15)));
         assertTrue(loan.isOverdue(LocalDate.of(2026, 10, 16)));
     }
 
     @Test
-    void elVencimientoNoPuedeSerAntesDelPrestamo() {
+    void dueDateCannotBeBeforeLoanDate() {
         assertThrows(BusinessRuleException.class,
                 () -> new Loan(1, 1, 1, LocalDate.of(2026, 10, 15), LocalDate.of(2026, 10, 1), null, BigDecimal.ZERO));
     }

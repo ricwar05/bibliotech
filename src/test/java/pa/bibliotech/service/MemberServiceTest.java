@@ -18,25 +18,25 @@ class MemberServiceTest {
     private final MemberService service = new MemberService(new FakeMemberRepository());
 
     @Test
-    void documentoConSimbolosSeRechaza() {
+    void rejectsDocumentWithSymbols() {
         assertThrows(BusinessRuleException.class,
                 () -> service.register("8-123*45", "Ana Pérez", "ana@correo.com", "6000-0000"));
     }
 
     @Test
-    void documentoEnMinusculasSeGuardaEnMayusculas() {
+    void savesLowercaseDocumentInUppercase() {
         Member saved = service.register("pe-333-333", "María Rodríguez", "maria@correo.com", "6000-0000");
         assertEquals("PE-333-333", saved.getDocumentId());
     }
 
     @Test
-    void correoSinArrobaSeRechaza() {
+    void rejectsEmailWithoutAtSign() {
         assertThrows(BusinessRuleException.class,
                 () -> service.register("8-123-456", "Ana Pérez", "ana.correo.com", "6000-0000"));
     }
 
     @Test
-    void telefonoConLetrasSeRechaza() {
+    void rejectsPhoneWithLetters() {
         assertThrows(BusinessRuleException.class,
                 () -> service.register("8-123-456", "Ana Pérez", "ana@correo.com", "60AB-0000"));
     }
