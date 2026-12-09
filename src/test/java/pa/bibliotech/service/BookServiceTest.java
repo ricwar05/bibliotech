@@ -19,32 +19,32 @@ class BookServiceTest {
     private final BookService service = new BookService(repository);
 
     @Test
-    void isbnConLetrasSeRechaza() {
+    void rejectsIsbnWithLetters() {
         assertThrows(BusinessRuleException.class,
                 () -> service.register("97899ABC001", "Ficciones", "Borges", 1944, 2));
     }
 
     @Test
-    void isbnConGuionesSeGuardaSoloConDigitos() {
+    void savesIsbnWithHyphensAsDigitsOnly() {
         Book saved = service.register("978-9962-00-001-1", "Ficciones", "Borges", 1944, 2);
         assertEquals("9789962000011", saved.getIsbn());
     }
 
     @Test
-    void anioFueraDeRangoSeRechaza() {
+    void rejectsYearOutOfRange() {
         assertThrows(BusinessRuleException.class,
                 () -> service.register("9789962000011", "Ficciones", "Borges", 1200, 2));
     }
 
     @Test
-    void tituloDeMasDe200CaracteresSeRechaza() {
+    void rejectsTitleLongerThan200Characters() {
         String longTitle = "a".repeat(201);
         assertThrows(BusinessRuleException.class,
                 () -> service.register("9789962000011", longTitle, "Borges", 1944, 2));
     }
 
     @Test
-    void isbnRepetidoSeRechaza() {
+    void rejectsDuplicateIsbn() {
         service.register("9789962000011", "Ficciones", "Borges", 1944, 2);
         assertThrows(BusinessRuleException.class,
                 () -> service.register("9789962000011", "Otro", "Otro", 2000, 1));
