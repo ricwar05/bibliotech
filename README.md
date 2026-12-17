@@ -1,6 +1,6 @@
 # BiblioTech Panamá
 
-Aplicación de escritorio para administrar una biblioteca: catálogo de libros, socios, préstamos, devoluciones con multa y reportes exportables a Excel. Los datos se guardan en Supabase (PostgreSQL en la nube).
+Aplicación de escritorio para administrar una biblioteca: catálogo de libros, socios, préstamos, devoluciones con multa y reportes exportables a CSV (se abre en Excel) y PDF. Los datos se guardan en Supabase (PostgreSQL en la nube).
 
 📖 **Documentación completa en la [Wiki](https://github.com/ricwar05/bibliotech/wiki)**: arquitectura, diagramas UML, modelo de datos, manual de configuración, manual de usuario y plan de pruebas.
 
@@ -12,8 +12,10 @@ Aplicación de escritorio para administrar una biblioteca: catálogo de libros, 
 - Registro, edición, eliminación y búsqueda de libros y socios, con validaciones.
 - Préstamos y devoluciones con cálculo automático de multa (B/. 0.50 por día de atraso, máximo B/. 10.00).
 - Búsqueda instantánea mientras se escribe.
-- Reportes para el administrador (libros más prestados, préstamos vencidos y socios con multas) con exportación a CSV.
+- Reportes para el administrador (libros más prestados, préstamos vencidos y socios con multas) con exportación a CSV y PDF.
 - Aviso y reconexión automática si se cae la conexión a internet.
+- Interfaz con tema propio en verde oliva y café chocolate (`ui/bibliotech.css`).
+- Préstamos y devoluciones seguros aunque dos bibliotecarios trabajen a la vez: el inventario se actualiza de forma atómica en la base de datos.
 
 ## Tecnologías
 
@@ -25,6 +27,7 @@ Aplicación de escritorio para administrar una biblioteca: catálogo de libros, 
 | Supabase (PostgreSQL)     | —              |
 | Driver JDBC de PostgreSQL | 42.7.4         |
 | jBCrypt                   | 0.4            |
+| OpenPDF                   | 1.4.4          |
 | JUnit 5                   | 5.11.3         |
 
 ## Instalación rápida
@@ -60,7 +63,7 @@ Los pasos detallados, la región de Supabase y los errores conocidos están en e
 
 ## Calidad
 
-- 20 pruebas automáticas con JUnit 5 (`mvn clean test`).
+- 36 pruebas automáticas con JUnit 5 (`mvn clean test`), que también corren en GitHub Actions en cada push y Pull Request.
 - Plan de pruebas manual con 22 casos: ver la página [Plan de pruebas](https://github.com/ricwar05/bibliotech/wiki/Plan-de-pruebas).
 - Flujo de trabajo con Jira (una rama por historia) y Pull Requests revisados por otro integrante antes de integrarse a `develop`.
 
