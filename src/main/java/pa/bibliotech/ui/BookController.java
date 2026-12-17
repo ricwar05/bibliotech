@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -49,14 +50,12 @@ public class BookController {
     private Label lblMessage;
 
     private final BookService bookService;
-    private final Runnable onBack;
 
     private final ObservableList<Book> books = FXCollections.observableArrayList();
     private final FilteredList<Book> filteredBooks = new FilteredList<>(books, book -> true);
 
-    public BookController(BookService bookService, Runnable onBack) {
+    public BookController(BookService bookService) {
         this.bookService = bookService;
-        this.onBack = onBack;
     }
 
     @FXML
@@ -67,6 +66,17 @@ public class BookController {
         colYear.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getPublicationYear()));
         colTotal.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getTotalCopies()));
         colAvailable.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAvailableCopies()));
+        colAvailable.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(Integer available, boolean empty) {
+                super.updateItem(available, empty);
+                setText(null);
+                setGraphic(empty || available == null ? null
+                        : Theme.chip(available == 0 ? "Agotado" : available + " disp.",
+                                available == 0 ? "danger" : "ok"));
+            }
+        });
+        tblBooks.setPlaceholder(new Label("No hay libros que coincidan con la búsqueda"));
 
         tblBooks.setItems(filteredBooks);
         txtSearch.textProperty().addListener((obs, oldText, text) -> applyFilter());
@@ -138,10 +148,6 @@ public class BookController {
         }
     }
 
-    @FXML
-    private void onBack() {
-        onBack.run();
-    }
 
     private void run(Runnable action) {
         lblMessage.setText("");

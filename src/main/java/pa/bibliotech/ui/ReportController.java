@@ -31,13 +31,11 @@ public class ReportController {
     @FXML private Label lblMessage;
 
     private final ReportService reportService;
-    private final Runnable onBack;
     private List<String[]> currentRows = List.of();
     private ReportType currentType;
 
-    public ReportController(ReportService reportService, Runnable onBack) {
+    public ReportController(ReportService reportService) {
         this.reportService = reportService;
-        this.onBack = onBack;
     }
 
         @FXML
@@ -107,10 +105,6 @@ public class ReportController {
         }
     }
 
-    @FXML
-    private void onBack() {
-        onBack.run();
-    }
 
     private void showTable(List<String[]> rows) {
         tblReport.getColumns().clear();

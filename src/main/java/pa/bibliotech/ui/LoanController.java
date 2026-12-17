@@ -44,6 +44,8 @@ public class LoanController {
     @FXML
     private TableColumn<Loan, LocalDate> colDueDate;
     @FXML
+    private TableColumn<Loan, Theme.Chip> colStatus;
+    @FXML
     private TextField txtSearch;
     @FXML
     private Label lblMessage;
@@ -51,19 +53,16 @@ public class LoanController {
     private final LoanService loanService;
     private final BookService bookService;
     private final MemberService memberService;
-    private final Runnable onBack;
     private final Map<Long, String> bookTitles = new HashMap<>();
     private final Map<Long, String> memberNames = new HashMap<>();
 
     private final ObservableList<Loan> loans = FXCollections.observableArrayList();
     private final FilteredList<Loan> filteredLoans = new FilteredList<>(loans, loan -> true);
 
-    public LoanController(LoanService loanService, BookService bookService, MemberService memberService,
-            Runnable onBack) {
+    public LoanController(LoanService loanService, BookService bookService, MemberService memberService) {
         this.loanService = loanService;
         this.bookService = bookService;
         this.memberService = memberService;
-        this.onBack = onBack;
     }
 
     @FXML
@@ -95,6 +94,11 @@ public class LoanController {
         colMember.setCellValueFactory(c -> new SimpleStringProperty(memberNames.get(c.getValue().getMemberId())));
         colLoanDate.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getLoanDate()));
         colDueDate.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDueDate()));
+        colStatus.setCellValueFactory(c -> new SimpleObjectProperty<>(
+                LoanStatus.of(c.getValue(), LocalDate.now()).chip()));
+        colStatus.setCellFactory(column -> Theme.chipCell());
+        colStatus.setSortable(false);
+        tblLoans.setPlaceholder(new Label("No hay préstamos activos"));
 
         tblLoans.setItems(filteredLoans);
         txtSearch.textProperty().addListener((obs, oldText, text) -> applyFilter());
@@ -141,10 +145,6 @@ public class LoanController {
         });
     }
 
-    @FXML
-    private void onBack() {
-        onBack.run();
-    }
 
     private void run(Runnable action) {
         lblMessage.setText("");
