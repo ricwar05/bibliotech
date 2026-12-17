@@ -60,10 +60,12 @@ public class LoanService {
         }
         Loan loan = new Loan(0, bookId, memberId, today, today.plusDays(LOAN_DAYS), null, BigDecimal.ZERO);
         Loan saved = inTransaction(() -> {
-            Loan created = loanRepository.save(loan);
-            book.decreaseAvailableCopies();
-            bookRepository.update(book);
-            return created;
+            // La resta es atómica: si otro usuario prestó el último ejemplar
+            // un instante antes, aquí se detecta y se deshace la transacción.
+            if (!bookRepository.decreaseAvailableCopies(bookId)) {
+                throw new BusinessRuleException("No hay ejemplares disponibles de " + book.getTitle());
+            }
+            return loanRepository.save(loan);
         });
         LOGGER.info("Préstamo " + saved.getId() + " registrado: libro " + bookId + ", socio " + memberId);
         return saved;
@@ -77,9 +79,12 @@ public class LoanService {
         BigDecimal fine = fineStrategy.calculate(loan, returnDate);
         loan.registerReturn(returnDate, fine);
         inTransaction(() -> {
-            loanRepository.update(loan);
-            book.increaseAvailableCopies();
-            bookRepository.update(book);
+            if (!loanRepository.markReturned(loan)) {
+                throw new BusinessRuleException("El préstamo ya fue devuelto");
+            }
+            if (!bookRepository.increaseAvailableCopies(book.getId())) {
+                throw new BusinessRuleException("Todas las copias de " + book.getTitle() + " ya están disponibles");
+            }
             return null;
         });
         LOGGER.info("Préstamo " + loanId + " devuelto con multa de " + fine);

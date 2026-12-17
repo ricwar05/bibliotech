@@ -87,6 +87,16 @@ class BookServiceTest {
         }
 
         @Override
+        public boolean decreaseAvailableCopies(long bookId) {
+            return false;
+        }
+
+        @Override
+        public boolean increaseAvailableCopies(long bookId) {
+            return false;
+        }
+
+        @Override
         public void deleteById(long id) {
             books.remove(id);
         }
