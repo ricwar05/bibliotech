@@ -39,6 +39,12 @@
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
     </dependency>
+    <!-- Exportación de reportes a PDF -->
+    <dependency>
+      <groupId>com.github.librepdf</groupId>
+      <artifactId>openpdf</artifactId>
+      <version>1.4.4</version>
+    </dependency>
     <!-- Pruebas -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
