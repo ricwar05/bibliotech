@@ -4,15 +4,16 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.BookController" prefWidth="1000" prefHeight="580">
+            fx:controller="pa.bibliotech.ui.BookController" prefWidth="1040" prefHeight="620">
     <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
     <top>
-        <HBox spacing="8">
-            <padding><Insets bottom="10"/></padding>
-            <Button text="Menú" onAction="#onBack"/>
+        <HBox spacing="8" styleClass="top-bar">
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+            <Button text="← Menú" onAction="#onBack"/>
+            <Label text="Libros" styleClass="bar-title"/>
             <TextField fx:id="txtSearch" promptText="Buscar por título o autor"
                        HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-            <Button text="Buscar" onAction="#onSearch"/>
+            <Button text="Buscar" onAction="#onSearch" styleClass="button-primary"/>
         </HBox>
     </top>
     <center>
@@ -28,26 +29,26 @@
         </TableView>
     </center>
     <right>
-        <VBox spacing="5" prefWidth="270">
-            <padding><Insets left="12"/></padding>
-            <Label text="Datos del libro" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
-            <Label text="ISBN (10 o 13 dígitos)"/>
+        <VBox styleClass="card, side-panel" prefWidth="280">
+            <BorderPane.margin><Insets left="12"/></BorderPane.margin>
+            <Label text="Datos del libro" styleClass="section-title"/>
+            <Label text="ISBN (10 o 13 dígitos)" styleClass="field-label"/>
             <TextField fx:id="txtIsbn"/>
-            <Label text="Título"/>
+            <Label text="Título" styleClass="field-label"/>
             <TextField fx:id="txtTitle"/>
-            <Label text="Autor"/>
+            <Label text="Autor" styleClass="field-label"/>
             <TextField fx:id="txtAuthor"/>
-            <Label text="Año de publicación"/>
+            <Label text="Año de publicación" styleClass="field-label"/>
             <TextField fx:id="txtYear"/>
-            <Label text="Ejemplares"/>
+            <Label text="Ejemplares" styleClass="field-label"/>
             <TextField fx:id="txtCopies"/>
             <HBox spacing="6">
-                <padding><Insets top="8"/></padding>
+                <padding><Insets top="10"/></padding>
                 <Button text="Nuevo" onAction="#onNew"/>
-                <Button text="Guardar" onAction="#onSave"/>
-                <Button text="Eliminar" onAction="#onDelete"/>
+                <Button text="Guardar" onAction="#onSave" styleClass="button-primary"/>
+                <Button text="Eliminar" onAction="#onDelete" styleClass="button-danger"/>
             </HBox>
-            <Label fx:id="lblMessage" wrapText="true"/>
+            <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>
         </VBox>
     </right>
 </BorderPane>

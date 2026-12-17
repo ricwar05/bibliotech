@@ -174,12 +174,10 @@ public class LoanController {
     }
 
     private void showOk(String text) {
-        lblMessage.setStyle("-fx-text-fill: #2f7d4a;");
-        lblMessage.setText(text);
+        Theme.showOk(lblMessage, text);
     }
 
     private void showError(String text) {
-        lblMessage.setStyle("-fx-text-fill: #b7412f;");
-        lblMessage.setText(text);
+        Theme.showError(lblMessage, text);
     }
 }

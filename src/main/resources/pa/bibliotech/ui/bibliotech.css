@@ -1,0 +1,410 @@
+/*
+ * BiblioTech Panamá: tema visual verde oliva y café chocolate.
+ * Se aplica a todas las escenas desde App#createScene.
+ */
+
+.root {
+    /* Paleta */
+    -olive:          #556B2F;
+    -olive-dark:     #3F5122;
+    -olive-light:    #E6EBD6;
+    -olive-soft:     #C9D3A8;
+    -chocolate:      #5C3A21;
+    -chocolate-dark: #432914;
+    -chocolate-soft: #8A6748;
+    -cream:          #F6F1E7;
+    -paper:          #FFFDF8;
+    -line:           #D8CCB8;
+    -ink:            #2E2418;
+    -muted:          #6E604F;
+    -danger:         #A0442C;
+    -success:        #3F6B2A;
+
+    /* Variables base de Modena para que los controles hereden la paleta */
+    -fx-base: #EFE8DA;
+    -fx-background: -cream;
+    -fx-control-inner-background: -paper;
+    -fx-control-inner-background-alt: #F8F4EC;
+    -fx-accent: -olive;
+    -fx-focus-color: -olive;
+    -fx-faint-focus-color: rgba(85, 107, 47, 0.18);
+    -fx-selection-bar: -olive;
+    -fx-selection-bar-non-focused: -olive-soft;
+    -fx-text-base-color: -ink;
+    -fx-dark-text-color: -ink;
+    -fx-mid-text-color: -ink;
+
+    -fx-background-color: -cream;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Tipografía ---------- */
+
+.app-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -chocolate;
+}
+
+.app-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -muted;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -chocolate;
+    -fx-padding: 0 0 4 0;
+}
+
+.field-label {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
+.hint {
+    -fx-text-fill: -muted;
+    -fx-font-style: italic;
+}
+
+/* ---------- Barra superior de cada pantalla ---------- */
+
+.top-bar {
+    -fx-background-color: -chocolate;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-alignment: center-left;
+}
+
+.top-bar .bar-title {
+    -fx-text-fill: -cream;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 8 0 4;
+}
+
+.top-bar .text-field,
+.top-bar .combo-box {
+    -fx-background-color: -paper;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+}
+
+.top-bar .button {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(246, 241, 231, 0.55);
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -cream;
+}
+
+.top-bar .button:hover {
+    -fx-background-color: rgba(246, 241, 231, 0.15);
+}
+
+.top-bar .button.button-primary {
+    -fx-background-color: -olive;
+    -fx-border-color: -olive;
+    -fx-text-fill: white;
+}
+
+.top-bar .button.button-primary:hover {
+    -fx-background-color: -olive-dark;
+    -fx-border-color: -olive-dark;
+}
+
+/* ---------- Tarjetas ---------- */
+
+.card {
+    -fx-background-color: -paper;
+    -fx-background-radius: 10;
+    -fx-border-color: -line;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(67, 41, 20, 0.10), 10, 0, 0, 2);
+}
+
+.side-panel {
+    -fx-spacing: 5;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+    -fx-background-color: -paper;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-text-fill: -chocolate;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -olive-light;
+    -fx-border-color: -olive-soft;
+}
+
+.button:pressed {
+    -fx-background-color: -olive-soft;
+}
+
+.button:focused {
+    -fx-border-color: -olive;
+}
+
+.button-primary {
+    -fx-background-color: -olive;
+    -fx-border-color: -olive;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button-primary:hover {
+    -fx-background-color: -olive-dark;
+    -fx-border-color: -olive-dark;
+}
+
+.button-primary:pressed {
+    -fx-background-color: #34441C;
+}
+
+.button-secondary {
+    -fx-background-color: -chocolate;
+    -fx-border-color: -chocolate;
+    -fx-text-fill: -cream;
+}
+
+.button-secondary:hover {
+    -fx-background-color: -chocolate-dark;
+    -fx-border-color: -chocolate-dark;
+}
+
+.button-danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -danger;
+    -fx-text-fill: -danger;
+}
+
+.button-danger:hover {
+    -fx-background-color: -danger;
+    -fx-text-fill: white;
+}
+
+/* Botones grandes del menú principal */
+.menu-button {
+    -fx-pref-width: 260px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 40px;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 0 0 0 18;
+}
+
+.menu-button-admin {
+    -fx-background-color: -chocolate;
+    -fx-border-color: -chocolate;
+    -fx-text-fill: -cream;
+}
+
+.menu-button-admin:hover {
+    -fx-background-color: -chocolate-dark;
+    -fx-border-color: -chocolate-dark;
+}
+
+/* ---------- Campos de texto ---------- */
+
+.text-field,
+.password-field,
+.combo-box {
+    -fx-background-color: -paper;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 8 5 8;
+}
+
+.combo-box {
+    -fx-padding: 1 0 1 0;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused {
+    -fx-border-color: -olive;
+    -fx-border-width: 1.5;
+}
+
+.text-field:disabled {
+    -fx-opacity: 0.75;
+    -fx-background-color: #EFE8DA;
+}
+
+.check-box .box {
+    -fx-background-color: -paper;
+    -fx-border-color: -chocolate-soft;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -olive;
+    -fx-border-color: -olive;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* ---------- Tablas ---------- */
+
+.table-view {
+    -fx-background-color: -paper;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -chocolate;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent rgba(246, 241, 231, 0.18) transparent transparent;
+    -fx-size: 32px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -cream;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: -cream;
+}
+
+.table-row-cell {
+    -fx-background-color: -paper;
+    -fx-cell-size: 28px;
+    -fx-border-color: transparent transparent #EEE6D8 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8F4EC;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -olive-light;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -olive;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.table-cell {
+    -fx-text-fill: -ink;
+    -fx-padding: 0 8 0 8;
+    -fx-border-color: transparent;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -muted;
+    -fx-font-style: italic;
+}
+
+/* ---------- Listas desplegables ---------- */
+
+.combo-box-popup .list-view {
+    -fx-background-color: -paper;
+    -fx-border-color: -line;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: -olive-light;
+    -fx-text-fill: -ink;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -olive;
+    -fx-text-fill: white;
+}
+
+/* ---------- Mensajes ---------- */
+
+.message {
+    -fx-font-size: 12.5px;
+    -fx-padding: 6 0 0 0;
+}
+
+.message-ok {
+    -fx-text-fill: -success;
+}
+
+.message-error {
+    -fx-text-fill: -danger;
+}
+
+/* ---------- Pantallas de acceso ---------- */
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, -olive 0%, -chocolate 100%);
+}
+
+.login-card {
+    -fx-background-color: -paper;
+    -fx-background-radius: 12;
+    -fx-padding: 28 32 28 32;
+    -fx-spacing: 12;
+    -fx-max-width: 340px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 24, 0, 0, 6);
+}
+
+.login-card .button-primary {
+    -fx-pref-height: 36px;
+}
+
+.brand-badge {
+    -fx-background-color: -olive;
+    -fx-background-radius: 30;
+    -fx-min-width: 56px;
+    -fx-min-height: 56px;
+    -fx-max-width: 56px;
+    -fx-max-height: 56px;
+    -fx-alignment: center;
+}
+
+.brand-badge .label {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.separator .line {
+    -fx-border-color: -line;
+}
+
+/* ---------- Diálogos (Alert) ---------- */
+
+.dialog-pane {
+    -fx-background-color: -paper;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -olive-light;
+}
+
+.dialog-pane > .button-bar .button:default {
+    -fx-background-color: -olive;
+    -fx-border-color: -olive;
+    -fx-text-fill: white;
+}

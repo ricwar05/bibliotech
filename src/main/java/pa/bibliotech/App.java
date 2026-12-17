@@ -10,10 +10,12 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
+import pa.bibliotech.ui.Theme;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import pa.bibliotech.config.DatabaseConnection;
@@ -63,7 +65,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/login.fxml"));
             loader.setControllerFactory(
                     type -> new LoginController(authService, this::showMainMenuView, this::showLoginView));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Iniciar Sesión");
             primaryStage.show();
         } catch (DataAccessException | IllegalStateException e) {
@@ -74,20 +76,28 @@ public class App extends Application {
     }
 
     private void showOfflineView() {
+        Label title = new Label("Sin conexión");
+        title.getStyleClass().add("app-title");
         Label message = new Label(OFFLINE_MESSAGE);
         message.setWrapText(true);
+        message.getStyleClass().add("app-subtitle");
         Button retry = new Button("Reintentar");
+        retry.getStyleClass().add("button-primary");
         retry.setOnAction(event -> showLoginView());
-        VBox box = new VBox(16, message, retry);
-        box.setAlignment(Pos.CENTER);
-        box.setPadding(new Insets(24));
-        primaryStage.setScene(new Scene(box, 420, 200));
+        VBox card = new VBox(14, title, message, retry);
+        card.getStyleClass().add("login-card");
+        card.setAlignment(Pos.CENTER);
+        card.setMaxSize(380, Region.USE_PREF_SIZE);
+        StackPane root = new StackPane(card);
+        root.getStyleClass().add("login-root");
+        root.setPadding(new Insets(24));
+        primaryStage.setScene(Theme.scene(root, 520, 320));
         primaryStage.setTitle("BiblioTech Panamá · Sin conexión");
         primaryStage.show();
     }
 
     private void showConnectionError() {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert = Theme.style(new Alert(Alert.AlertType.ERROR));
         alert.setTitle("Sin conexión");
         alert.setHeaderText(null);
         alert.setContentText(OFFLINE_MESSAGE);
@@ -102,7 +112,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/main-menu.fxml"));
             loader.setControllerFactory(type -> new MainMenuController(currentUser, this::showBooksView,
                     this::showMembersView, this::showLoansView, this::showReportsView, this::logout));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Menú Principal");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "No se pudo abrir el menú principal", e);
@@ -114,7 +124,7 @@ public class App extends Application {
             BookService bookService = new BookService(new JdbcBookRepository(connection()));
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/book.fxml"));
             loader.setControllerFactory(type -> new BookController(bookService, () -> showMainMenuView(currentUser)));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Libros");
         } catch (DataAccessException e) {
             showConnectionError();
@@ -129,7 +139,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/member.fxml"));
             loader.setControllerFactory(
                     type -> new MemberController(memberService, () -> showMainMenuView(currentUser)));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Socios");
         } catch (DataAccessException e) {
             showConnectionError();
@@ -149,7 +159,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/loan.fxml"));
             loader.setControllerFactory(type -> new LoanController(loanService, bookService, memberService,
                     () -> showMainMenuView(currentUser)));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Préstamos");
         } catch (DataAccessException e) {
             showConnectionError();
@@ -164,7 +174,7 @@ public class App extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/pa/bibliotech/ui/report.fxml"));
             loader.setControllerFactory(
                     type -> new ReportController(reportService, () -> showMainMenuView(currentUser)));
-            primaryStage.setScene(new Scene(loader.load()));
+            primaryStage.setScene(Theme.scene(loader.load()));
             primaryStage.setTitle("BiblioTech Panamá · Reportes");
         } catch (DataAccessException e) {
             showConnectionError();

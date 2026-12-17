@@ -107,8 +107,8 @@ public class MemberController {
             showError("Seleccione un socio de la tabla");
             return;
         }
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-                "¿Eliminar al socio " + selected.getFullName() + "?", ButtonType.YES, ButtonType.NO);
+        Alert confirm = Theme.style(new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar al socio " + selected.getFullName() + "?", ButtonType.YES, ButtonType.NO));
         if (confirm.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
             run(() -> {
                 memberService.delete(selected.getId());
@@ -183,12 +183,10 @@ public class MemberController {
     }
 
     private void showOk(String text) {
-        lblMessage.setStyle("-fx-text-fill: #2f7d4a;");
-        lblMessage.setText(text);
+        Theme.showOk(lblMessage, text);
     }
 
     private void showError(String text) {
-        lblMessage.setStyle("-fx-text-fill: #b7412f;");
-        lblMessage.setText(text);
+        Theme.showError(lblMessage, text);
     }
 }
