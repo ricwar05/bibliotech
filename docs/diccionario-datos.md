@@ -9,9 +9,23 @@ Describe cada tabla de la base de datos (Supabase / PostgreSQL), coherente con `
 | username | VARCHAR(50) | No | Nombre de usuario para entrar | Único | admin |
 | password_hash | VARCHAR(60) | No | Hash bcrypt de la contraseña | Nunca la clave en texto plano | $2a$12$… |
 | full_name | VARCHAR(120) | No | Nombre completo | No vacío | Administrador |
-| role | VARCHAR(20) | No | Rol en el sistema | ADMIN o LIBRARIAN (enum Role) | ADMIN |
+| role_id | BIGINT | No | Rol del usuario (desde `03_roles_y_permisos.sql`; antes era la columna `role` con ADMIN o LIBRARIAN) | FK a roles.id | 1 |
 | active | BOOLEAN | No | Si puede entrar al sistema | TRUE por defecto | true |
 | created_at | TIMESTAMPTZ | No | Fecha de creación | now() por defecto | 2026-10-27 10:00 |
+
+## Tabla roles (roles configurables)
+| Columna | Tipo | Nulo | Descripción | Regla | Ejemplo |
+|---|---|---|---|---|---|
+| id | BIGINT identity | No | Identificador interno | PK, la genera la base | 2 |
+| name | VARCHAR(50) | No | Nombre del rol | Único, sin importar mayúsculas | Bibliotecario |
+| description | VARCHAR(200) | Sí | Para qué sirve el rol | Opcional | Atiende el catálogo… |
+| system_role | BOOLEAN | No | Rol del sistema (Administrador) | No se puede borrar ni perder permisos | false |
+
+## Tabla role_permissions (permisos de cada rol)
+| Columna | Tipo | Nulo | Descripción | Regla | Ejemplo |
+|---|---|---|---|---|---|
+| role_id | BIGINT | No | Rol al que pertenece el permiso | FK a roles.id, se borra con el rol; PK junto con permission | 2 |
+| permission | VARCHAR(30) | No | Módulo permitido | BOOKS, MEMBERS, LOANS, REPORTS o USERS (enum Permission) | LOANS |
 
 ## Tabla books (libros)
 | Columna | Tipo | Nulo | Descripción | Regla | Ejemplo |
