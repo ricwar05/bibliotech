@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pa.bibliotech.ui.RoleController" styleClass="page">
+    <top>
+        <HBox styleClass="page-header" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Roles y permisos" styleClass="page-title"/>
+                <Label text="Defina qué puede hacer cada tipo de usuario" styleClass="page-subtitle"/>
+            </VBox>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="tblRoles">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colName" text="Rol" prefWidth="150"/>
+                <TableColumn fx:id="colDescription" text="Descripción" prefWidth="230"/>
+                <TableColumn fx:id="colPermissions" text="Permisos" prefWidth="260"/>
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox styleClass="card, side-panel" prefWidth="320">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+            <Label fx:id="lblFormTitle" text="Nuevo rol" styleClass="section-title"/>
+            <Label text="Nombre" styleClass="field-label"/>
+            <TextField fx:id="txtName" promptText="ej. Asistente de biblioteca"/>
+            <Label text="Descripción (opcional)" styleClass="field-label"/>
+            <TextArea fx:id="txtDescription" prefRowCount="2" wrapText="true"/>
+            <Label text="Permisos" styleClass="field-label">
+                <padding><Insets top="6"/></padding>
+            </Label>
+            <VBox fx:id="permissionsBox" spacing="8" styleClass="permissions-box"/>
+            <Label fx:id="lblSystemHint" wrapText="true" styleClass="hint"
+                   text="Este rol es del sistema: siempre tiene todos los permisos y no se puede eliminar."
+                   visible="false" managed="false"/>
+            <HBox spacing="6">
+                <padding><Insets top="10"/></padding>
+                <Button text="Nuevo" onAction="#onNew"/>
+                <Button text="Guardar" onAction="#onSave" styleClass="button-primary"/>
+                <Button fx:id="btnDelete" text="Eliminar" onAction="#onDelete" styleClass="button-danger"/>
+            </HBox>
+            <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>
+        </VBox>
+    </right>
+</BorderPane>

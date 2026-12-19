@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 
 /**
  * Tema visual de la aplicación (verde oliva y café chocolate).
@@ -48,5 +49,26 @@ public final class Theme {
         label.getStyleClass().removeAll(MESSAGE_OK, MESSAGE_ERROR);
         label.getStyleClass().add(MESSAGE_ERROR);
         label.setText(text);
+    }
+
+    /** Etiqueta de color para estados. variant: ok, warn, danger o muted. */
+    public record Chip(String text, String variant) {
+    }
+
+    public static Label chip(String text, String variant) {
+        Label label = new Label(text);
+        label.getStyleClass().addAll("chip", "chip-" + variant);
+        return label;
+    }
+
+    public static <S> TableCell<S, Chip> chipCell() {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(Chip item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(null);
+                setGraphic(empty || item == null ? null : chip(item.text(), item.variant()));
+            }
+        };
     }
 }

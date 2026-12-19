@@ -4,42 +4,42 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.MemberController" prefWidth="1040" prefHeight="620">
-    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            fx:controller="pa.bibliotech.ui.MemberController" styleClass="page">
     <top>
-        <HBox spacing="8" styleClass="top-bar">
-            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
-            <Button text="← Menú" onAction="#onBack"/>
-            <Label text="Socios" styleClass="bar-title"/>
-            <TextField fx:id="txtSearch" promptText="Buscar por nombre o documento"
-                       HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-            <Button text="Buscar" onAction="#onSearch" styleClass="button-primary"/>
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Socios" styleClass="page-title"/>
+                <Label text="Personas registradas para pedir libros prestados" styleClass="page-subtitle"/>
+            </VBox>
+            <TextField fx:id="txtSearch" promptText="Buscar por nombre o documento" prefWidth="300"
+                       styleClass="search-field" onAction="#onSearch"/>
         </HBox>
     </top>
     <center>
         <TableView fx:id="tblMembers">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colDocument" text="Documento" prefWidth="110"/>
+                <TableColumn fx:id="colDocument" text="Documento" prefWidth="110" minWidth="100"/>
                 <TableColumn fx:id="colName" text="Nombre" prefWidth="200"/>
-                <TableColumn fx:id="colEmail" text="Correo" prefWidth="180"/>
-                <TableColumn fx:id="colPhone" text="Teléfono" prefWidth="100"/>
-                <TableColumn fx:id="colStatus" text="Estado" prefWidth="80"/>
+                <TableColumn fx:id="colEmail" text="Correo" prefWidth="190"/>
+                <TableColumn fx:id="colPhone" text="Teléfono" prefWidth="100" minWidth="95"/>
+                <TableColumn fx:id="colStatus" text="Estado" prefWidth="90" minWidth="90"/>
             </columns>
         </TableView>
     </center>
     <right>
-        <VBox styleClass="card, side-panel" prefWidth="280">
-            <BorderPane.margin><Insets left="12"/></BorderPane.margin>
+        <VBox styleClass="card, side-panel" prefWidth="290">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
             <Label text="Datos del socio" styleClass="section-title"/>
             <Label text="Documento (cédula o pasaporte)" styleClass="field-label"/>
-            <TextField fx:id="txtDocument"/>
+            <TextField fx:id="txtDocument" promptText="8-123-4567"/>
             <Label text="Nombre completo" styleClass="field-label"/>
             <TextField fx:id="txtName"/>
             <Label text="Correo (opcional)" styleClass="field-label"/>
-            <TextField fx:id="txtEmail"/>
+            <TextField fx:id="txtEmail" promptText="nombre@correo.com"/>
             <Label text="Teléfono (opcional)" styleClass="field-label"/>
-            <TextField fx:id="txtPhone"/>
-            <CheckBox fx:id="chkActive" text="Activo">
+            <TextField fx:id="txtPhone" promptText="6000-0000"/>
+            <CheckBox fx:id="chkActive" text="Socio activo">
                 <padding><Insets top="6"/></padding>
             </CheckBox>
             <HBox spacing="6">

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pa.bibliotech.ui.ShellController" styleClass="app-shell">
+    <left>
+        <VBox styleClass="sidebar" prefWidth="236" minWidth="236">
+            <HBox fx:id="brandBox" styleClass="brand" spacing="10">
+                <VBox alignment="CENTER_LEFT">
+                    <Label text="BiblioTech" styleClass="brand-name"/>
+                    <Label text="Panamá" styleClass="brand-tagline"/>
+                </VBox>
+            </HBox>
+            <VBox fx:id="navBox" styleClass="nav" spacing="2"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox styleClass="user-box" spacing="10">
+                <Label fx:id="lblAvatar" styleClass="avatar"/>
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblUserName" styleClass="user-name"/>
+                    <Label fx:id="lblUserRole" styleClass="user-role"/>
+                </VBox>
+            </HBox>
+            <Button fx:id="btnLogout" text="Cerrar sesión" onAction="#onLogout"
+                    styleClass="nav-item, logout" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>

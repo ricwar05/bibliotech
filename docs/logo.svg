@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256">
+  <title>BiblioTech Panamá</title>
+  <!-- Pórtico con columnas y puerta en arco, inspirado en la entrada de la
+       Escuela Normal Juan Demóstenes Arosemena (Santiago de Veraguas), sobre un libro abierto. -->
+  <circle cx="50" cy="50" r="48" fill="#556B2F"/>
+  <circle cx="50" cy="50" r="43" fill="none" stroke="#F6F1E7" stroke-width="1.5"/>
+  <polygon points="24,35 50,20 76,35" fill="#F6F1E7"/>
+  <circle cx="50" cy="29.5" r="2.6" fill="#5C3A21"/>
+  <rect x="24" y="36.5" width="52" height="4.5" fill="#F6F1E7"/>
+  <rect x="27" y="43" width="5" height="19" fill="#F6F1E7"/>
+  <rect x="36" y="43" width="5" height="19" fill="#F6F1E7"/>
+  <rect x="59" y="43" width="5" height="19" fill="#F6F1E7"/>
+  <rect x="68" y="43" width="5" height="19" fill="#F6F1E7"/>
+  <path d="M44 62 V51 A6 6 0 0 1 56 51 V62 Z" fill="#5C3A21" stroke="#F6F1E7" stroke-width="1.5"/>
+  <rect x="22" y="62" width="56" height="4" fill="#F6F1E7"/>
+  <path d="M50 74 C44 70 35 70 27 72 V82 C35 80 44 80 50 84 C56 80 65 80 73 82 V72 C65 70 56 70 50 74 Z" fill="#F6F1E7"/>
+  <path d="M50 74.5 V83.5" stroke="#5C3A21" stroke-width="1.5"/>
+</svg>

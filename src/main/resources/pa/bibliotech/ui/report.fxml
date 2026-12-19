@@ -4,19 +4,22 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.ReportController" prefWidth="1040" prefHeight="620">
-    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            fx:controller="pa.bibliotech.ui.ReportController" styleClass="page">
     <top>
-        <HBox spacing="8" styleClass="top-bar">
-            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
-            <Button text="← Menú" onAction="#onBack"/>
-            <Label text="Reportes" styleClass="bar-title"/>
-            <ComboBox fx:id="cmbReport" prefWidth="260"/>
-            <Button text="Generar" onAction="#onGenerate" styleClass="button-primary"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Exportar CSV" onAction="#onExportCsv"/>
-            <Button text="Exportar PDF" onAction="#onExportPdf"/>
-        </HBox>
+        <VBox spacing="14">
+            <BorderPane.margin><Insets bottom="14"/></BorderPane.margin>
+            <VBox styleClass="page-header">
+                <Label text="Reportes" styleClass="page-title"/>
+                <Label text="Elija un reporte, genérelo y expórtelo a CSV (Excel) o PDF" styleClass="page-subtitle"/>
+            </VBox>
+            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="toolbar">
+                <ComboBox fx:id="cmbReport" prefWidth="280"/>
+                <Button text="Generar" onAction="#onGenerate" styleClass="button-primary"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Exportar CSV" onAction="#onExportCsv" styleClass="button-outline"/>
+                <Button text="Exportar PDF" onAction="#onExportPdf" styleClass="button-outline"/>
+            </HBox>
+        </VBox>
     </top>
     <center>
         <TableView fx:id="tblReport"/>

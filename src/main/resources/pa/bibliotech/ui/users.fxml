@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pa.bibliotech.ui.UserController" styleClass="page">
+    <top>
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Usuarios" styleClass="page-title"/>
+                <Label text="Personas que pueden entrar al sistema y el rol que tiene cada una" styleClass="page-subtitle"/>
+            </VBox>
+            <TextField fx:id="txtSearch" promptText="Buscar por usuario, nombre o rol" prefWidth="300" styleClass="search-field"/>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="tblUsers">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colUsername" text="Usuario" prefWidth="130"/>
+                <TableColumn fx:id="colName" text="Nombre" prefWidth="220"/>
+                <TableColumn fx:id="colRole" text="Rol" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="Estado" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox styleClass="card, side-panel" prefWidth="300">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+            <Label fx:id="lblFormTitle" text="Nuevo usuario" styleClass="section-title"/>
+            <Label text="Usuario (para iniciar sesión)" styleClass="field-label"/>
+            <TextField fx:id="txtUsername" promptText="ej. maria.rodriguez"/>
+            <Label text="Nombre completo" styleClass="field-label"/>
+            <TextField fx:id="txtFullName"/>
+            <Label text="Rol" styleClass="field-label"/>
+            <ComboBox fx:id="cmbRole" maxWidth="Infinity"/>
+            <Label fx:id="lblRoleHint" styleClass="hint" wrapText="true"/>
+            <Label fx:id="lblPassword" text="Contraseña" styleClass="field-label" wrapText="true"/>
+            <PasswordField fx:id="txtPassword" promptText="Mín. 8, con letras y números"/>
+            <Label text="Confirmar contraseña" styleClass="field-label"/>
+            <PasswordField fx:id="txtConfirm"/>
+            <CheckBox fx:id="chkActive" text="Usuario activo" selected="true">
+                <padding><Insets top="6"/></padding>
+            </CheckBox>
+            <HBox spacing="6">
+                <padding><Insets top="10"/></padding>
+                <Button text="Nuevo" onAction="#onNew"/>
+                <Button text="Guardar" onAction="#onSave" styleClass="button-primary" defaultButton="true"/>
+            </HBox>
+            <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>
+        </VBox>
+    </right>
+</BorderPane>
