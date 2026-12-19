@@ -73,22 +73,32 @@ public class ReportController {
     }
 
     @FXML
-    private void onExport() {
+    private void onExportCsv() {
+        export(ReportFormat.CSV);
+    }
+
+    @FXML
+    private void onExportPdf() {
+        export(ReportFormat.PDF);
+    }
+
+    private void export(ReportFormat format) {
         if (currentRows.isEmpty()) {
             showError("Primero genere un reporte");
             return;
         }
         FileChooser chooser = new FileChooser();
         chooser.setTitle("Guardar reporte");
-        chooser.setInitialFileName(currentType.getFileName());
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Archivo CSV", "*.csv"));
+        chooser.setInitialFileName(currentType.getFileName(format));
+        chooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter(format.getDescription(), "*." + format.getExtension()));
         File file = chooser.showSaveDialog(tblReport.getScene().getWindow());
         if (file == null) {
             showError("Exportación cancelada");
             return;
         }
         try {
-            ReportExporter exporter = ReportExporterFactory.create(ReportFormat.CSV);
+            ReportExporter exporter = ReportExporterFactory.create(format, currentType.getTitle());
             exporter.export(currentRows, file.toPath());
             showOk("Reporte guardado en " + file.getName());
         } catch (IOException e) {
@@ -116,12 +126,10 @@ public class ReportController {
     }
 
     private void showOk(String text) {
-        lblMessage.setStyle("-fx-text-fill: #2f7d4a;");
-        lblMessage.setText(text);
+        Theme.showOk(lblMessage, text);
     }
 
     private void showError(String text) {
-        lblMessage.setStyle("-fx-text-fill: #b7412f;");
-        lblMessage.setText(text);
+        Theme.showError(lblMessage, text);
     }
 }

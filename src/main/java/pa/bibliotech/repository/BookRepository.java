@@ -12,5 +12,17 @@ public interface BookRepository {
     List<Book> search(String text);
     Book save(Book book);
     void update(Book book);
+
+    /**
+     * Resta un ejemplar disponible de forma atómica.
+     * @return false si el libro no existe o no le quedan ejemplares
+     */
+    boolean decreaseAvailableCopies(long bookId);
+
+    /**
+     * Suma un ejemplar disponible de forma atómica.
+     * @return false si el libro no existe o ya tiene todos sus ejemplares
+     */
+    boolean increaseAvailableCopies(long bookId);
     void deleteById(long id);
 }

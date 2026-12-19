@@ -127,8 +127,8 @@ public class BookController {
             showError("Seleccione un libro de la tabla");
             return;
         }
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
-                "¿Eliminar \"" + selected.getTitle() + "\"?", ButtonType.YES, ButtonType.NO);
+        Alert confirm = Theme.style(new Alert(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar \"" + selected.getTitle() + "\"?", ButtonType.YES, ButtonType.NO));
         if (confirm.showAndWait().orElse(ButtonType.NO) == ButtonType.YES) {
             run(() -> {
                 bookService.delete(selected.getId());
@@ -190,12 +190,10 @@ public class BookController {
     }
 
     private void showOk(String text) {
-        lblMessage.setStyle("-fx-text-fill: #2f7d4a;");
-        lblMessage.setText(text);
+        Theme.showOk(lblMessage, text);
     }
 
     private void showError(String text) {
-        lblMessage.setStyle("-fx-text-fill: #b7412f;");
-        lblMessage.setText(text);
+        Theme.showError(lblMessage, text);
     }
 }

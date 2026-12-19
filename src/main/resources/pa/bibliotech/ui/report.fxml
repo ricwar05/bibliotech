@@ -4,24 +4,24 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.ReportController" prefWidth="1000" prefHeight="580">
+            fx:controller="pa.bibliotech.ui.ReportController" prefWidth="1040" prefHeight="620">
     <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
     <top>
-        <HBox spacing="8">
-            <padding><Insets bottom="10"/></padding>
-            <Button text="Menú" onAction="#onBack"/>
-            <Label text="Reportes" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+        <HBox spacing="8" styleClass="top-bar">
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+            <Button text="← Menú" onAction="#onBack"/>
+            <Label text="Reportes" styleClass="bar-title"/>
             <ComboBox fx:id="cmbReport" prefWidth="260"/>
-            <Button text="Generar" onAction="#onGenerate"/>
-            <Button text="Exportar CSV" onAction="#onExport"/>
+            <Button text="Generar" onAction="#onGenerate" styleClass="button-primary"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Exportar CSV" onAction="#onExportCsv"/>
+            <Button text="Exportar PDF" onAction="#onExportPdf"/>
         </HBox>
     </top>
     <center>
         <TableView fx:id="tblReport"/>
     </center>
     <bottom>
-        <Label fx:id="lblMessage" wrapText="true">
-            <padding><Insets top="8"/></padding>
-        </Label>
+        <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>
     </bottom>
 </BorderPane>

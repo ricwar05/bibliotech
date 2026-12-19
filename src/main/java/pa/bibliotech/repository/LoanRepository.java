@@ -12,5 +12,10 @@ public interface LoanRepository {
     List<Loan> findAll();
     List<Loan> findActive();
     List<Loan> findOverdueByMember(long memberId, LocalDate today);
-    void update(Loan loan);
+
+    /**
+     * Guarda la fecha de devolución y la multa solo si el préstamo sigue pendiente.
+     * @return false si el préstamo no existe o ya estaba devuelto
+     */
+    boolean markReturned(Loan loan);
 }

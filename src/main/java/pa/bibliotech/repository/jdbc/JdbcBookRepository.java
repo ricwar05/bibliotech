@@ -134,6 +134,32 @@ public class JdbcBookRepository implements BookRepository {
     }
 
     @Override
+    public boolean decreaseAvailableCopies(long bookId) {
+        // Se resta en la propia base de datos para que dos préstamos simultáneos
+        // no lean el mismo valor y pisen el resultado del otro.
+        String sql = "UPDATE books SET available_copies = available_copies - 1 "
+                   + "WHERE id = ? AND available_copies > 0";
+        return changeAvailableCopies(sql, bookId, "restar un ejemplar del libro ");
+    }
+
+    @Override
+    public boolean increaseAvailableCopies(long bookId) {
+        String sql = "UPDATE books SET available_copies = available_copies + 1 "
+                   + "WHERE id = ? AND available_copies < total_copies";
+        return changeAvailableCopies(sql, bookId, "sumar un ejemplar al libro ");
+    }
+
+    private boolean changeAvailableCopies(String sql, long bookId, String action) {
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, bookId);
+            return ps.executeUpdate() == 1;
+        } catch (SQLException e) {
+            LOGGER.log(Level.SEVERE, "Error al " + action + bookId, e);
+            throw new DataAccessException("No se pudo actualizar los ejemplares del libro", e);
+        }
+    }
+
+    @Override
     public void deleteById(long id) {
         String sql = "DELETE FROM books WHERE id = ?";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {

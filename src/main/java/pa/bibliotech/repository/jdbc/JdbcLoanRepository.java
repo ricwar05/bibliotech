@@ -13,7 +13,6 @@ import java.util.logging.Logger;
 
 import pa.bibliotech.domain.Loan;
 import pa.bibliotech.exception.DataAccessException;
-import pa.bibliotech.exception.EntityNotFoundException;
 import pa.bibliotech.repository.LoanRepository;
 
 public class JdbcLoanRepository implements LoanRepository {
@@ -84,15 +83,16 @@ public class JdbcLoanRepository implements LoanRepository {
     }
 
     @Override
-    public void update(Loan loan) {
-        String sql = "UPDATE loans SET return_date = ?, fine_amount = ? WHERE id = ?";
+    public boolean markReturned(Loan loan) {
+        // La condición return_date IS NULL evita registrar dos veces la misma devolución
+        // aunque dos usuarios la intenten al mismo tiempo.
+        String sql = "UPDATE loans SET return_date = ?, fine_amount = ? "
+                   + "WHERE id = ? AND return_date IS NULL";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setObject(1, loan.getReturnDate());
             ps.setBigDecimal(2, loan.getFineAmount());
             ps.setLong(3, loan.getId());
-            if (ps.executeUpdate() == 0) {
-                throw new EntityNotFoundException("No existe el préstamo con id " + loan.getId());
-            }
+            return ps.executeUpdate() == 1;
         } catch (SQLException e) {
             throw translate(e, "actualizar el préstamo " + loan.getId());
         }

@@ -1,12 +1,20 @@
 package pa.bibliotech.report;
 
 public class ReportExporterFactory {
+    private ReportExporterFactory() {
+    }
+
     public static ReportExporter create(ReportFormat format) {
-        if (format == ReportFormat.CSV) {
-            return new CsvReportExporter();
-        } else if (format == ReportFormat.PDF) {
-            return new PdfReportExporter();
+        return create(format, "Reporte");
+    }
+
+    public static ReportExporter create(ReportFormat format, String title) {
+        if (format == null) {
+            throw new IllegalArgumentException("Debe indicar un formato de reporte");
         }
-        throw new IllegalArgumentException("Formato no soportado: " + format);
+        return switch (format) {
+            case CSV -> new CsvReportExporter();
+            case PDF -> new PdfReportExporter(title);
+        };
     }
 }

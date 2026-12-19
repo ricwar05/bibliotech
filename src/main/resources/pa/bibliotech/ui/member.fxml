@@ -4,15 +4,16 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.MemberController" prefWidth="1000" prefHeight="560">
+            fx:controller="pa.bibliotech.ui.MemberController" prefWidth="1040" prefHeight="620">
     <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
     <top>
-        <HBox spacing="8">
-            <padding><Insets bottom="10"/></padding>
-            <Button text="Menú" onAction="#onBack"/>
+        <HBox spacing="8" styleClass="top-bar">
+            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
+            <Button text="← Menú" onAction="#onBack"/>
+            <Label text="Socios" styleClass="bar-title"/>
             <TextField fx:id="txtSearch" promptText="Buscar por nombre o documento"
                        HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-            <Button text="Buscar" onAction="#onSearch"/>
+            <Button text="Buscar" onAction="#onSearch" styleClass="button-primary"/>
         </HBox>
     </top>
     <center>
@@ -27,25 +28,27 @@
         </TableView>
     </center>
     <right>
-        <VBox spacing="5" prefWidth="270">
-            <padding><Insets left="12"/></padding>
-            <Label text="Datos del socio" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
-            <Label text="Documento (cédula o pasaporte)"/>
+        <VBox styleClass="card, side-panel" prefWidth="280">
+            <BorderPane.margin><Insets left="12"/></BorderPane.margin>
+            <Label text="Datos del socio" styleClass="section-title"/>
+            <Label text="Documento (cédula o pasaporte)" styleClass="field-label"/>
             <TextField fx:id="txtDocument"/>
-            <Label text="Nombre completo"/>
+            <Label text="Nombre completo" styleClass="field-label"/>
             <TextField fx:id="txtName"/>
-            <Label text="Correo (opcional)"/>
+            <Label text="Correo (opcional)" styleClass="field-label"/>
             <TextField fx:id="txtEmail"/>
-            <Label text="Teléfono (opcional)"/>
+            <Label text="Teléfono (opcional)" styleClass="field-label"/>
             <TextField fx:id="txtPhone"/>
-            <CheckBox fx:id="chkActive" text="Activo"/>
+            <CheckBox fx:id="chkActive" text="Activo">
+                <padding><Insets top="6"/></padding>
+            </CheckBox>
             <HBox spacing="6">
-                <padding><Insets top="8"/></padding>
+                <padding><Insets top="10"/></padding>
                 <Button text="Nuevo" onAction="#onNew"/>
-                <Button text="Guardar" onAction="#onSave"/>
-                <Button text="Eliminar" onAction="#onDelete"/>
+                <Button text="Guardar" onAction="#onSave" styleClass="button-primary"/>
+                <Button text="Eliminar" onAction="#onDelete" styleClass="button-danger"/>
             </HBox>
-            <Label fx:id="lblMessage" wrapText="true"/>
+            <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>
         </VBox>
     </right>
 </BorderPane>
