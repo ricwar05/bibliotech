@@ -4,44 +4,50 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.BookController" prefWidth="1040" prefHeight="620">
-    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            fx:controller="pa.bibliotech.ui.BookController" styleClass="page">
     <top>
-        <HBox spacing="8" styleClass="top-bar">
-            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
-            <Button text="← Menú" onAction="#onBack"/>
-            <Label text="Libros" styleClass="bar-title"/>
-            <TextField fx:id="txtSearch" promptText="Buscar por título o autor"
-                       HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-            <Button text="Buscar" onAction="#onSearch" styleClass="button-primary"/>
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Libros" styleClass="page-title"/>
+                <Label text="Catálogo de la biblioteca. Seleccione un libro para editarlo." styleClass="page-subtitle"/>
+            </VBox>
+            <TextField fx:id="txtSearch" promptText="Buscar por título, autor o ISBN" prefWidth="300"
+                       styleClass="search-field" onAction="#onSearch"/>
         </HBox>
     </top>
     <center>
         <TableView fx:id="tblBooks">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="120"/>
-                <TableColumn fx:id="colTitle" text="Título" prefWidth="220"/>
-                <TableColumn fx:id="colAuthor" text="Autor" prefWidth="170"/>
-                <TableColumn fx:id="colYear" text="Año" prefWidth="60"/>
-                <TableColumn fx:id="colTotal" text="Total" prefWidth="60"/>
-                <TableColumn fx:id="colAvailable" text="Disp." prefWidth="60"/>
+                <TableColumn fx:id="colIsbn" text="ISBN" prefWidth="125" minWidth="125"/>
+                <TableColumn fx:id="colTitle" text="Título" prefWidth="220" minWidth="120"/>
+                <TableColumn fx:id="colAuthor" text="Autor" prefWidth="160" minWidth="100"/>
+                <TableColumn fx:id="colYear" text="Año" prefWidth="58" minWidth="58"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="58" minWidth="58"/>
+                <TableColumn fx:id="colAvailable" text="Disponibles" prefWidth="110" minWidth="105"/>
             </columns>
         </TableView>
     </center>
     <right>
-        <VBox styleClass="card, side-panel" prefWidth="280">
-            <BorderPane.margin><Insets left="12"/></BorderPane.margin>
+        <VBox styleClass="card, side-panel" prefWidth="290">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
             <Label text="Datos del libro" styleClass="section-title"/>
             <Label text="ISBN (10 o 13 dígitos)" styleClass="field-label"/>
-            <TextField fx:id="txtIsbn"/>
+            <TextField fx:id="txtIsbn" promptText="978-9962-00-001-1"/>
             <Label text="Título" styleClass="field-label"/>
             <TextField fx:id="txtTitle"/>
             <Label text="Autor" styleClass="field-label"/>
             <TextField fx:id="txtAuthor"/>
-            <Label text="Año de publicación" styleClass="field-label"/>
-            <TextField fx:id="txtYear"/>
-            <Label text="Ejemplares" styleClass="field-label"/>
-            <TextField fx:id="txtCopies"/>
+            <HBox spacing="10">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Año" styleClass="field-label"/>
+                    <TextField fx:id="txtYear" promptText="1967"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Ejemplares" styleClass="field-label"/>
+                    <TextField fx:id="txtCopies" promptText="1"/>
+                </VBox>
+            </HBox>
             <HBox spacing="6">
                 <padding><Insets top="10"/></padding>
                 <Button text="Nuevo" onAction="#onNew"/>

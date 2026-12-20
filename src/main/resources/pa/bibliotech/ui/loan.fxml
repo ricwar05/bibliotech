@@ -4,37 +4,38 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="pa.bibliotech.ui.LoanController" prefWidth="1040" prefHeight="620">
-    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            fx:controller="pa.bibliotech.ui.LoanController" styleClass="page">
     <top>
-        <HBox spacing="8" styleClass="top-bar">
-            <BorderPane.margin><Insets bottom="12"/></BorderPane.margin>
-            <Button text="← Menú" onAction="#onBack"/>
-            <Label text="Préstamos activos" styleClass="bar-title"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <TextField fx:id="txtSearch" promptText="Buscar por libro o socio" prefWidth="280"/>
+        <HBox styleClass="page-header" alignment="CENTER_LEFT" spacing="12">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Préstamos" styleClass="page-title"/>
+                <Label text="Préstamos activos. Los libros se prestan por 14 días." styleClass="page-subtitle"/>
+            </VBox>
+            <TextField fx:id="txtSearch" promptText="Buscar por libro o socio" prefWidth="300" styleClass="search-field"/>
         </HBox>
     </top>
     <center>
         <TableView fx:id="tblLoans">
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colId" text="N.º" prefWidth="50"/>
-                <TableColumn fx:id="colBook" text="Libro" prefWidth="250"/>
-                <TableColumn fx:id="colMember" text="Socio" prefWidth="200"/>
-                <TableColumn fx:id="colLoanDate" text="Prestado" prefWidth="100"/>
-                <TableColumn fx:id="colDueDate" text="Vence" prefWidth="100"/>
+                <TableColumn fx:id="colId" text="N.º" prefWidth="48" minWidth="48" maxWidth="60"/>
+                <TableColumn fx:id="colBook" text="Libro" prefWidth="200" minWidth="120"/>
+                <TableColumn fx:id="colMember" text="Socio" prefWidth="140" minWidth="100"/>
+                <TableColumn fx:id="colLoanDate" text="Prestado" prefWidth="100" minWidth="100"/>
+                <TableColumn fx:id="colDueDate" text="Vence" prefWidth="100" minWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Estado" prefWidth="140" minWidth="140"/>
             </columns>
         </TableView>
     </center>
     <right>
-        <VBox spacing="8" prefWidth="300">
-            <BorderPane.margin><Insets left="12"/></BorderPane.margin>
+        <VBox spacing="12" prefWidth="300">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
             <VBox styleClass="card, side-panel">
                 <Label text="Nuevo préstamo" styleClass="section-title"/>
                 <Label text="Libro (solo con ejemplares disponibles)" styleClass="field-label" wrapText="true"/>
-                <ComboBox fx:id="cmbBook" maxWidth="Infinity"/>
+                <ComboBox fx:id="cmbBook" maxWidth="Infinity" promptText="Elija un libro"/>
                 <Label text="Socio (solo activos)" styleClass="field-label"/>
-                <ComboBox fx:id="cmbMember" maxWidth="Infinity"/>
+                <ComboBox fx:id="cmbMember" maxWidth="Infinity" promptText="Elija un socio"/>
                 <HBox>
                     <padding><Insets top="8"/></padding>
                     <Button text="Prestar" onAction="#onLend" styleClass="button-primary"/>
@@ -42,10 +43,11 @@
             </VBox>
             <VBox styleClass="card, side-panel">
                 <Label text="Devolución" styleClass="section-title"/>
-                <Label text="Seleccione un préstamo de la tabla" wrapText="true" styleClass="hint"/>
+                <Label text="Seleccione un préstamo de la tabla. La multa es de B/. 0.50 por día de atraso, con un máximo de B/. 10.00."
+                       wrapText="true" styleClass="hint"/>
                 <HBox>
                     <padding><Insets top="8"/></padding>
-                    <Button text="Devolver" onAction="#onReturn" styleClass="button-secondary"/>
+                    <Button text="Registrar devolución" onAction="#onReturn" styleClass="button-secondary"/>
                 </HBox>
             </VBox>
             <Label fx:id="lblMessage" wrapText="true" styleClass="message"/>

@@ -1,40 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane styleClass="login-root" prefWidth="520.0" prefHeight="440.0"
-           xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+<StackPane styleClass="login-root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="pa.bibliotech.ui.LoginController">
-    <children>
-        <VBox styleClass="login-card" alignment="CENTER" maxHeight="-Infinity" maxWidth="340.0">
-            <children>
-                <StackPane styleClass="brand-badge">
-                    <children>
-                        <Label text="B" />
-                    </children>
-                </StackPane>
-                <Label text="BiblioTech Panamá" styleClass="app-title" />
-                <Label text="Inicie sesión para continuar" styleClass="app-subtitle" />
-                <VBox spacing="4.0">
-                    <children>
-                        <Label text="Usuario" styleClass="field-label" />
-                        <TextField fx:id="usernameField" promptText="Usuario" />
-                    </children>
-                </VBox>
-                <VBox spacing="4.0">
-                    <children>
-                        <Label text="Contraseña" styleClass="field-label" />
-                        <PasswordField fx:id="passwordField" promptText="Contraseña" onAction="#handleLogin" />
-                    </children>
-                </VBox>
-                <Button text="Ingresar" onAction="#handleLogin" defaultButton="true"
-                        styleClass="button-primary" maxWidth="Infinity" />
-            </children>
+    <VBox styleClass="login-card" alignment="CENTER" maxHeight="-Infinity" maxWidth="360.0">
+        <StackPane fx:id="logoHolder"/>
+        <Label text="BiblioTech Panamá" styleClass="app-title"/>
+        <Label text="Sistema de gestión de biblioteca" styleClass="app-subtitle"/>
+        <VBox spacing="4.0">
+            <Label text="Usuario" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Escriba su usuario"/>
         </VBox>
-    </children>
+        <VBox spacing="4.0">
+            <Label text="Contraseña" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Escriba su contraseña" onAction="#handleLogin"/>
+        </VBox>
+        <Label fx:id="lblError" styleClass="message, message-error" wrapText="true" visible="false" managed="false"/>
+        <Button text="Ingresar" onAction="#handleLogin" defaultButton="true"
+                styleClass="button-primary" maxWidth="Infinity"/>
+    </VBox>
 </StackPane>

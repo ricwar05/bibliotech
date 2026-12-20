@@ -1,5 +1,6 @@
 package pa.bibliotech.ui;
 
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -29,7 +30,7 @@ public class MemberController {
     @FXML
     private TableColumn<Member, String> colPhone;
     @FXML
-    private TableColumn<Member, String> colStatus;
+    private TableColumn<Member, Theme.Chip> colStatus;
     @FXML
     private TextField txtSearch;
     @FXML
@@ -46,13 +47,11 @@ public class MemberController {
     private Label lblMessage;
 
     private final MemberService memberService;
-    private final Runnable onBack;
     private final ObservableList<Member> masterData = FXCollections.observableArrayList();
     private final FilteredList<Member> filteredData = new FilteredList<>(masterData, p -> true);
 
-    public MemberController(MemberService memberService, Runnable onBack) {
+    public MemberController(MemberService memberService) {
         this.memberService = memberService;
-        this.onBack = onBack;
     }
 
     @FXML
@@ -61,7 +60,10 @@ public class MemberController {
         colName.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getFullName()));
         colEmail.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEmail()));
         colPhone.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPhone()));
-        colStatus.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().isActive() ? "Activo" : "Inactivo"));
+        colStatus.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().isActive()
+                ? new Theme.Chip("Activo", "ok") : new Theme.Chip("Inactivo", "muted")));
+        colStatus.setCellFactory(column -> Theme.chipCell());
+        tblMembers.setPlaceholder(new Label("No hay socios que coincidan con la búsqueda"));
 
         tblMembers.setItems(filteredData);
         txtSearch.textProperty().addListener((obs, oldVal, newVal) -> applyFilter(newVal));
@@ -118,10 +120,6 @@ public class MemberController {
         }
     }
 
-    @FXML
-    private void onBack() {
-        onBack.run();
-    }
 
     private void applyFilter(String query) {
         String filter = query == null ? "" : query.trim().toLowerCase();
